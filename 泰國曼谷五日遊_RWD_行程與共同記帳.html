@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泰國曼谷五日遊｜1/22 - 1/26</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            sand: '#F7F6F2',
+            surface: '#FFFFFF',
+            sage: {
+              50: '#F2F6F4',
+              100: '#E1ECE7',
+              500: '#5B8475',
+              600: '#496C5F',
+              700: '#3B574C',
+            },
+            slateink: '#2C3333',
+            muted: '#6E7A7A'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #2C3333;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 柔和無邊框卡片陰影 */
+    .soft-card {
+      background: #FFFFFF;
+      box-shadow: 0 4px 20px -2px rgba(44, 51, 51, 0.04), 0 1px 4px -1px rgba(44, 51, 51, 0.02);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- 主容器：手機滿版，桌面置中呈現清爽 App 體驗 -->
+  <div class="max-w-2xl mx-auto min-h-screen flex flex-col">
+
+    <!-- 頂部 Header -->
+    <header class="px-5 pt-7 pb-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-medium tracking-widest text-sage-600 uppercase mb-1">BANGKOK TRIP 2027</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slateink tracking-tight">泰國曼谷五日遊</h1>
+          <p class="text-sm text-muted mt-1 flex items-center gap-1.5">
+            <i class="fa-regular fa-calendar text-sage-500"></i>
+            1/22（五）— 1/26（二）
+          </p>
+        </div>
+
+        <!-- 個人身分切換按鈕 -->
+        <button id="profileBtn" onclick="openProfileModal()" class="flex items-center gap-2 bg-white px-3 py-2 rounded-full shadow-sm hover:bg-sage-50 transition text-sm shrink-0">
+          <span id="headerAvatar" class="w-6 h-6 rounded-full bg-sage-500 text-white text-xs font-bold flex items-center justify-center">?</span>
+          <span id="headerUserName" class="font-medium text-slateink max-w-[76px] truncate">設定身分</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-muted"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky 橫向天數切換列 -->
+    <nav class="sticky top-0 z-30 bg-sand/90 backdrop-blur-md px-4 py-3">
+      <div id="dayTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- 由 JS 動態生成頁籤 -->
+      </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 px-4 sm:px-5 pt-2 space-y-5">
+
+      <!-- 行程總覽區塊 (預設於「總覽」或全覽顯示) -->
+      <section id="overviewSection" class="fade-in space-y-4">
+        <!-- 航班資訊卡 -->
+        <div class="soft-card rounded-3xl p-5">
+          <div class="flex items-center gap-2 text-sage-600 font-semibold text-sm mb-3">
+            <i class="fa-solid fa-plane-departure"></i>
+            <span>航班資訊｜泰國航空</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-sand/70 rounded-2xl px-4 py-3">
+              <div>
+                <span class="text-xs font-medium text-sage-600 bg-sage-100 px-2 py-0.5 rounded-full">去程 1/22</span>
+                <p class="font-bold text-slateink mt-1">TG631</p>
+              </div>
+              <div class="flex items-center gap-3 text-right">
+                <div>
+                  <p class="text-base font-bold">17:15</p>
+                  <p class="text-xs text-muted">高雄 KHH</p>
+                </div>
+                <i class="fa-solid fa-arrow-right-long text-muted/60 text-xs"></i>
+                <div>
+                  <p class="text-base font-bold">19:45</p>
+                  <p class="text-xs text-muted">曼谷 BKK</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-sand/70 rounded-2xl px-4 py-3">
+              <div>
+                <span class="text-xs font-medium text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">回程 1/26</span>
+                <p class="font-bold text-slateink mt-1">TG630</p>
+              </div>
+              <div class="flex items-center gap-3 text-right">
+                <div>
+                  <p class="text-base font-bold">11:55</p>
+                  <p class="text-xs text-muted">曼谷 BKK</p>
+                </div>
+                <i class="fa-solid fa-arrow-right-long text-muted/60 text-xs"></i>
+                <div>
+                  <p class="text-base font-bold">16:15</p>
+                  <p class="text-xs text-muted">高雄 KHH</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 住宿資訊卡 -->
+        <div class="soft-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-sage-600 font-semibold text-sm mb-1.5">
+              <i class="fa-solid fa-bed"></i>
+        <!-- 五天快速導覽 -> 旅行前確認事項 -->
+        <div class="soft-card rounded-3xl p-5 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 text-sage-600 font-semibold text-sm">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>旅行前確認事項</span>
+              </div>
+              <p class="text-xs text-muted mt-0.5">點擊項目即可打勾記錄進度（自動儲存在本機）</p>
+            </div>
+            <span id="checklistProgress" class="text-xs font-bold text-sage-700 bg-sage-100 px-3 py-1 rounded-full shrink-0">0 / 0</span>
+          </div>
+
+          <div id="checklistContainer" class="space-y-4">
+            <!-- 由 JS 動態生成確認事項清單 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 每日行程列表容器 -->
+      <section id="itinerarySection" class="space-y-6 hidden fade-in">
+        <!-- 由 JS 動態生成每日行程 -->
+      </section>
+
+      <!-- 記帳與幣別換算區 -->
+      <section id="expenseSection" class="space-y-5 hidden fade-in">
+
+        <!-- 幣別換算小工具 -->
+        <div class="soft-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2 text-sage-600 font-semibold text-sm">
+              <i class="fa-solid fa-coins"></i>
+              <span>幣別換算（THB ⇄ TWD）</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-muted">
+              <span>匯率 1 THB ≈</span>
+              <input id="exchangeRateInput" type="number" step="0.01" value="0.95"
+                     class="w-14 bg-sand rounded-lg px-2 py-1 text-center font-semibold text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+              <span>TWD</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="bg-sand/80 rounded-2xl px-4 py-3">
+              <label class="block text-xs text-muted mb-1">泰銖 (THB ฿)</label>
+              <input id="calcThb" type="number" inputmode="decimal" placeholder="輸入泰銖金額"
+                     class="w-full bg-transparent text-xl font-bold text-slateink focus:outline-none" />
+            </div>
+            <div class="bg-sand/80 rounded-2xl px-4 py-3">
+              <label class="block text-xs text-muted mb-1">台幣 (TWD NT$)</label>
+              <input id="calcTwd" type="number" inputmode="decimal" placeholder="輸入台幣金額"
+                     class="w-full bg-transparent text-xl font-bold text-slateink focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 記帳統計總覽 -->
+        <div class="soft-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slateink flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-sage-500"></i>
+                旅伴共同記帳本
+              </h2>
+              <p id="syncStatus" class="text-xs text-muted mt-0.5 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                連線中...
+              </p>
+            </div>
+            <button onclick="openExpenseModal()"
+                    class="inline-flex items-center gap-1.5 bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-sm transition">
+              <i class="fa-solid fa-plus"></i>
+              新增一筆
+            </button>
+          </div>
+
+          <!-- 總花費 -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-sage-50 rounded-2xl p-4">
+              <p class="text-xs text-sage-700 font-medium">團隊總花費（折合台幣）</p>
+              <p id="totalTwdText" class="text-2xl font-bold text-slateink mt-1">NT$ 0</p>
+            </div>
+            <div class="bg-sand rounded-2xl p-4">
+              <p class="text-xs text-muted font-medium">團隊總花費（折合泰銖）</p>
+              <p id="totalThbText" class="text-2xl font-bold text-slateink mt-1">฿ 0</p>
+            </div>
+          </div>
+
+          <!-- 各別旅伴花費統計 -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-muted">個人花費小計（點擊可篩選明細）</p>
+              <button id="clearFilterBtn" onclick="setPersonFilter('ALL')" class="text-xs text-sage-600 hover:underline hidden">顯示全部</button>
+            </div>
+            <div id="personStatsContainer" class="space-y-2">
+              <p class="text-xs text-muted text-center py-2">尚無記帳資料</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 消費明細列表 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold text-slateink">支出明細</h3>
+            <span id="filterBadge" class="text-xs text-muted">全部紀錄</span>
+          </div>
+          <div id="expenseList" class="space-y-2.5">
+            <!-- 由 JS 動態生成 -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center text-xs text-muted pt-10 pb-4 px-4">
+      泰國曼谷五日遊｜祝旅途平安愉快 ✈️
+    </footer>
+  </div>
+
+  <!-- 身分設定 Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 bg-slateink/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slateink">設定你的旅伴身分</h3>
+        <button onclick="closeProfileModal()" class="text-muted hover:text-slateink p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-sm text-muted leading-relaxed">
+        輸入你的暱稱（例如：小明、小美），記帳時會自動帶入你的名字，方便區分每個人的花費。
+      </p>
+      <div class="space-y-3">
+        <input id="profileNameInput" type="text" maxlength="16" placeholder="輸入你的暱稱..."
+               class="w-full bg-sand rounded-2xl px-4 py-3 text-slateink font-medium focus:outline-none focus:ring-2 focus:ring-sage-500/50" />
+        <div class="text-[11px] text-muted break-all bg-sand/60 rounded-xl px-3 py-2">
+          識別 ID：<span id="fullUserIdDisplay">載入中...</span>
+        </div>
+      </div>
+      <button onclick="saveProfileName()" class="w-full bg-sage-500 hover:bg-sage-600 text-white font-semibold py-3 rounded-2xl transition">
+        儲存身分
+      </button>
+    </div>
+  </div>
+
+  <!-- 新增 / 編輯記帳 Modal -->
+  <div id="expenseModal" class="fixed inset-0 z-50 bg-slateink/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-xl fade-in space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="expenseModalTitle" class="text-lg font-bold text-slateink">新增消費紀錄</h3>
+        <button onclick="closeExpenseModal()" class="text-muted hover:text-slateink p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="editExpenseId" />
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">消費項目</label>
+          <input id="expTitle" required type="text" placeholder="例如：喬德夜市晚餐、計程車"
+                 class="w-full bg-sand rounded-2xl px-4 py-2.5 text-sm text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-muted mb-1">金額</label>
+            <input id="expAmount" required type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0"
+                   class="w-full bg-sand rounded-2xl px-4 py-2.5 text-sm font-bold text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">幣別</label>
+            <select id="expCurrency" class="w-full bg-sand rounded-2xl px-3 py-2.5 text-sm font-semibold text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40">
+              <option value="THB">THB ฿</option>
+              <option value="TWD">TWD NT$</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">分類</label>
+            <select id="expCategory" class="w-full bg-sand rounded-2xl px-3 py-2.5 text-sm text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40">
+              <option value="美食">美食</option>
+              <option value="交通">交通</option>
+              <option value="景點">景點</option>
+              <option value="購物">購物</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">天數</label>
+            <select id="expDay" class="w-full bg-sand rounded-2xl px-3 py-2.5 text-sm text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40">
+              <option value="Day 1">Day 1 (1/22)</option>
+              <option value="Day 2">Day 2 (1/23)</option>
+              <option value="Day 3">Day 3 (1/24)</option>
+              <option value="Day 4">Day 4 (1/25)</option>
+              <option value="Day 5">Day 5 (1/26)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">付款人（旅伴）</label>
+          <input id="expPayer" required type="text" placeholder="例如：小明"
+                 class="w-full bg-sand rounded-2xl px-4 py-2.5 text-sm text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">備註（選填）</label>
+          <input id="expNote" type="text" placeholder="例如：大家平分、已付現金"
+                 class="w-full bg-sand rounded-2xl px-4 py-2.5 text-sm text-slateink focus:outline-none focus:ring-2 focus:ring-sage-500/40" />
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeExpenseModal()" class="flex-1 bg-sand hover:bg-gray-200/70 text-slateink font-medium py-3 rounded-2xl transition">
+            取消
+          </button>
+          <button type="submit" class="flex-1 bg-sage-500 hover:bg-sage-600 text-white font-semibold py-3 rounded-2xl transition">
+            儲存紀錄
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 自訂刪除確認 Modal (不使用 alert/confirm) -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 bg-slateink/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-xl fade-in text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
+        <i class="fa-solid fa-trash-can text-lg"></i>
+      </div>
+      <div>
+        <h4 class="text-base font-bold text-slateink">確定要刪除這筆紀錄？</h4>
+        <p id="deleteTargetName" class="text-xs text-muted mt-1"></p>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeDeleteModal()" class="flex-1 bg-sand text-slateink text-sm font-medium py-2.5 rounded-2xl">取消</button>
+        <button id="confirmDeleteBtn" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold py-2.5 rounded-2xl">確認刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slateink text-white text-sm px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- 行程資料與應用程式邏輯 (ES Module 支援 Firebase) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. 完整五日行程資料
+    // =========================================================================
+    const ITINERARY = [
+      {
+        dayId: 'day1',
+        tabLabel: 'D1 1/22',
+        dateTitle: '1/22（五）DAY 1',
+        subtitle: '旅館入住',
+        items: [
+          {
+            time: '15:00',
+            location: '高雄小港機場出發',
+            category: '交通',
+            note: '辦理登機手續，準備搭乘泰國航空 TG631（高雄 17:15 → 曼谷 19:45）',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=高雄國際機場'
+          },
+          {
+            time: '17:15',
+            location: '泰國航空 TG631 → 曼谷素萬那普機場',
+            category: '交通',
+            note: '預計 19:45 抵達曼谷，出境後搭乘計程車前往飯店',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok'
+          },
+          {
+            time: '晚上',
+            location: 'Paradox Bangkok Sukhumvit 飯店入住',
+            category: '交通',
+            note: '今晚起入住 Paradox Bangkok Sukhumvit，稍作休息準備明天行程',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          }
+        ]
+      },
+      {
+        dayId: 'day2',
+        tabLabel: 'D2 1/23',
+        dateTitle: '1/23（六）DAY 2',
+        subtitle: '大城一日遊（KKDAY 包車行程）',
+        items: [
+          {
+            time: '10:00',
+            location: '從飯店出發',
+            category: '交通',
+            note: '前往 MRT 泰國文化中心站 1 號出口集合',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          },
+          {
+            time: '11:00',
+            location: 'Future Café & Restaurant 集合',
+            category: '交通',
+            note: 'MRT 泰國文化中心 1 號出口。尋找穿著 MyProGuide 襯衫或手持標誌的導遊；請提早至少 10 分鐘抵達（最多等待 10 分鐘）。參觀寺廟請穿著得體服裝（長褲、長袖或圍巾遮肩、不露趾鞋）。',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Future+Cafe+and+Restaurant+MRT+Thailand+Cultural+Centre'
+          },
+          {
+            time: '12:00',
+            location: '邦芭茵夏日皇宮',
+            category: '景點',
+            note: '首站前往位於大城歷史遺跡公園南部的邦芭茵夏日皇宮',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bang+Pa-In+Royal+Palace'
+          },
+          {
+            time: '13:30',
+            location: 'Rak Na Cafe 享用午餐',
+            category: '美食',
+            note: '自費午餐，享受悠閒景觀咖啡廳',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rak+Na+Cafe+Ayutthaya'
+          },
+          {
+            time: '下午',
+            location: '帕席桑貝寺',
+            category: '景點',
+            note: '這曾是泰國古城大城的最重要寺廟之一',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Wat+Phra+Si+Sanphet+Ayutthaya'
+          },
+          {
+            time: '下午',
+            location: '瑪哈泰寺',
+            category: '景點',
+            note: '以榕樹上的佛像頭部而聞名的經典古蹟。行程預計 17:00–18:00 左右結束離開大城（視交通及實際狀況而定）',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Wat+Mahathat+Ayutthaya'
+          },
+          {
+            time: '18:00',
+            location: '喬德夜市享用晚餐（Jodd Fairs）',
+            category: '美食',
+            note: '一日遊在喬德夜市下車，自由享用晚餐與逛夜市',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jodd+Fairs+Bangkok'
+          },
+          {
+            time: '20:00',
+            location: '返回 Paradox Bangkok Sukhumvit',
+            category: '交通',
+            note: '返回飯店休息',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          }
+        ]
+      },
+      {
+        dayId: 'day3',
+        tabLabel: 'D3 1/24',
+        dateTitle: '1/24（日）DAY 3',
+        subtitle: '丹嫩莎朵水上市場（KKDAY 週末團）',
+        items: [
+          {
+            time: '08:20',
+            location: '飯店出發',
+            category: '交通',
+            note: '前往集合點（週末團：週五至週日）',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          },
+          {
+            time: '09:00',
+            location: 'Adagio Bangkok hotel 大廳集合',
+            category: '交通',
+            note: '接近 BTS Phrom Phong（E5）站 3 號出口',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Adagio+Bangkok+Hotel'
+          },
+          {
+            time: '11:00',
+            location: '丹嫩莎朵水上市場',
+            category: '景點',
+            note: '一日遊始於這喧囂忙碌的經典水上市場',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Damnoen+Saduak+Floating+Market'
+          },
+          {
+            time: '13:00',
+            location: '聖玫瑰堂',
+            category: '景點',
+            note: '參觀聖玫瑰堂，讚嘆它的原始美麗',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Church+of+Our+Lady+of+the+Rosary+Samut+Songkhram'
+          },
+          {
+            time: '14:00',
+            location: '樹中廟',
+            category: '景點',
+            note: '欣賞樹中廟的自然神奇',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Wat+Bang+Kung+Samut+Songkhram'
+          },
+          {
+            time: '14:30',
+            location: '美功鐵道市場',
+            category: '景點',
+            note: '行經過永遠變動的美功鐵道市場，欣賞火車到臨前迅速收拾貨品的奇景',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Maeklong+Railway+Market'
+          },
+          {
+            time: '16:00',
+            location: '安帕瓦水上市場',
+            category: '購物',
+            note: '探索形形色色又有趣的物品與在地小吃',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Amphawa+Floating+Market'
+          },
+          {
+            time: '18:30',
+            location: '安帕瓦賞螢火蟲',
+            category: '景點',
+            note: '乘船賞螢火蟲，結束充實的一天行程',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Amphawa+Floating+Market'
+          },
+          {
+            time: '21:30',
+            location: 'Adagio Bangkok 飯店大廳',
+            category: '交通',
+            note: '行程結束，返回 BTS Phrom Phong（E5）站 3 號出口',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Adagio+Bangkok+Hotel'
+          },
+          {
+            time: '22:00',
+            location: '返回飯店',
+            category: '交通',
+            note: '回到 Paradox Bangkok Sukhumvit 休息',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          }
+        ]
+      },
+      {
+        dayId: 'day4',
+        tabLabel: 'D4 1/25',
+        dateTitle: '1/25（一）DAY 4',
+        subtitle: '曼谷市區自由行',
+        items: [
+          {
+            time: '10:00',
+            location: '飯店出發',
+            category: '交通',
+            note: '前往大皇宮區',
+            mapUrl: 'https://maps.app.goo.gl/ouecVSiFBFHL7PY49'
+          },
+          {
+            time: '11:00',
+            location: '曼谷大皇宮、玉佛寺',
+            category: '景點',
+            note: '經典皇宮與玉佛寺參觀，請留意服裝儀容',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Grand+Palace+Bangkok'
+          },
+          {
+            time: '12:30',
+            location: '午餐、步行至碼頭',
+            category: '美食',
+            note: '周邊享用午餐後散步前往渡船碼頭',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tha+Tien+Pier+Bangkok'
+          },
+          {
+            time: '14:00',
+            location: '渡船前往鄭王廟參觀',
+            category: '景點',
+            note: '搭渡船跨越昭披耶河參觀鄭王廟（黎明寺）',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Wat+Arun+Bangkok'
+          },
+          {
+            time: '15:30',
+            location: '鄭王廟前往 Terminal 21 Asok',
+            category: '交通',
+            note: '搭乘交通工具前往 Asok 商圈',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Terminal+21+Asok+Bangkok'
+          },
+          {
+            time: '16:30',
+            location: 'Terminal 21 Asok',
+            category: '購物',
+            note: '逛街、按摩、採買伴手禮',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Terminal+21+Asok+Bangkok'
+          },
+          {
+            time: '18:00',
+            location: 'Savoey @ Terminal 21 Asok',
+            category: '美食',
+            note: '享用泰式晚餐',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Savoey+Terminal+21+Asok'
+          }
+        ]
+      },
+      {
+        dayId: 'day5',
+        tabLabel: 'D5 1/26',
+        dateTitle: '1/26（二）DAY 5',
+        subtitle: '平安返家',
+        items: [
+          {
+            time: '09:00',
+            location: '飯店出發',
+            category: '交通',
+            note: '辦理退房，前往素萬那普機場',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport+Bangkok'
+          },
+          {
+            time: '11:55',
+            location: '泰國航空 TG630 → 高雄小港機場',
+            category: '交通',
+            note: '曼谷 11:55 起飛 → 預計 16:15 抵達高雄',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=高雄國際機場'
+          },
+          {
+            time: '16:15',
+            location: '機場出境後搭乘計程車回到家',
+            category: '交通',
+            note: '平安返家，結束愉快的曼谷五日遊！',
+            mapUrl: 'https://www.google.com/maps/search/?api=1&query=高雄國際機場'
+          }
+        ]
+      }
+    ];
+
+    const CATEGORY_STYLES = {
+      '景點': 'bg-emerald-50 text-emerald-700',
+      '美食': 'bg-amber-50 text-amber-700',
+      '交通': 'bg-sky-50 text-sky-700',
+      '購物': 'bg-rose-50 text-rose-700',
+      '其他': 'bg-gray-100 text-gray-600'
+    };
+
+    const TABS = [
+      { id: 'overview', label: '總覽', icon: 'fa-compass' },
+      ...ITINERARY.map(d => ({ id: d.dayId, label: d.tabLabel })),
+      { id: 'expenses', label: '記帳與換算', icon: 'fa-wallet' }
+    ];
+
+    // 旅行前確認事項資料（可勾選，自動儲存於本機 localStorage）
+    const PRE_TRIP_CHECKLIST = [
+      {
+        group: '入境與文件',
+        icon: 'fa-passport',
+        items: [
+          {
+            id: 'tdac',
+            title: '入境前 72 小時填寫泰國電子入境卡（TDAC）',
+            note: '填完後務必截圖 QR Code，通關時出示（已取代紙本 TM.6）',
+            link: 'https://tdac.immigration.go.th/arrival-card/#/home',
+            linkLabel: '前往 TDAC 官網'
+          },
+          {
+            id: 'passport',
+            title: '護照正本（效期 6 個月以上）＋ 影本備份',
+            note: '建議多印一份影本，換匯或辦兔子卡時方便備用'
+          },
+          {
+            id: 'booking',
+            title: '回程機票與飯店訂房紀錄',
+            note: 'TG630 回程與 Paradox Bangkok Sukhumvit 憑證（可存手機離線檔）'
+          },
+          {
+            id: 'insurance',
+            title: '投保旅遊不便險／醫療險',
+            note: '涵蓋航班延誤與海外突發疾病'
+          }
+        ]
+      },
+      {
+        group: '現金、網路與交通',
+        icon: 'fa-wallet',
+        items: [
+          {
+            id: 'cash',
+            title: '換泰銖、攜帶至少 20,000 台幣（或等值泰銖）',
+            note: '泰國海關隨機抽查財力證明（個人 2 萬泰銖／家庭 4 萬泰銖，僅認實體現鈔，信用卡不算）'
+          },
+          {
+            id: 'sim',
+            title: '購買泰國網路 SIM 卡／開通 eSIM',
+            note: '提前買好或於機場領取，確保落地就有網路'
+          },
+          {
+            id: 'rabbit',
+            title: '交通卡（兔子卡 Rabbit Card）',
+            note: '搭乘 BTS 方便，可於當地車站當場購買儲值（需帶護照）'
+          }
+        ]
+      },
+      {
+        group: '隨身與行李規定',
+        icon: 'fa-suitcase-rolling',
+        items: [
+          {
+            id: 'powerbank',
+            title: '行動電源 100Wh 以下（限隨身登機）',
+            note: '嚴禁託運、須有明確容量標示；飛行途中禁止使用行動電源充電，並放在前方座位下或隨身包內'
+          },
+          {
+            id: 'voltage',
+            title: '萬用轉接頭、確認充電器電壓',
+            note: '泰國電壓為 220V；手機/筆電多為 100–240V 可直用，但台灣 110V 專用吹風機/電棒捲不可直插'
+          },
+          {
+            id: 'clothes',
+            title: '寺廟服裝與防曬／個人常備藥',
+            note: '參觀大皇宮與大城寺廟須穿長褲、遮肩衣物及包鞋；備妥防蚊液、腸胃藥、防曬與薄外套'
+          },
+          {
+            id: 'ban',
+            title: '嚴禁攜帶電子菸、加熱菸',
+            note: '泰國全面禁止持有與吸食電子菸／加熱菸，違者面臨高額罰款或監禁'
+          }
+        ]
+      },
+      {
+        group: '必備 APP',
+        icon: 'fa-mobile-screen-button',
+        items: [
+          {
+            id: 'app-gmap',
+            title: 'Google Maps（地圖導航）',
+            note: '可提前下載曼谷離線地圖'
+          },
+          {
+            id: 'app-translate',
+            title: 'Google 翻譯',
+            note: '可下載泰文離線語言包，點餐問路超好用'
+          },
+          {
+            id: 'app-grab',
+            title: 'Grab（叫車／外送）',
+            note: '建議出發前在台灣先註冊帳號並綁定信用卡'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 全域狀態與工具函式
+    // =========================================================================
+    let activeTab = 'overview';
+    let currentUser = null;
+    let myDisplayName = '旅伴';
+    let allExpenses = [];
+    let personFilter = 'ALL';
+    let pendingDeleteId = null;
+
+    // 顏色對應（用於區分不同旅伴頭像）
+    const AVATAR_COLORS = ['#5B8475', '#C27D5E', '#5A7D9A', '#8E6C88', '#6B8E5C', '#B86B77'];
+    function getAvatarColor(name = '') {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. 畫面渲染：頁籤、總覽、每日行程
+    // =========================================================================
+    function renderTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = TABS.map(tab => {
+        const isActive = tab.id === activeTab;
+        const iconHtml = tab.icon ? `<i class="fa-solid ${tab.icon} text-xs"></i>` : '';
+        return `
+          <button onclick="switchTab('${tab.id}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition
+              ${isActive ? 'bg-sage-500 text-white shadow-sm' : 'bg-white text-muted hover:bg-sage-50 hover:text-slateink'}">
+            ${iconHtml}
+            <span>${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickDayLinks() {
+      const container = document.getElementById('checklistContainer');
+      const progressEl = document.getElementById('checklistProgress');
+      if (!container) return;
+
+      let checkedState = {};
+      try {
+        checkedState = JSON.parse(localStorage.getItem('bangkok_pretrip_checks') || '{}');
+      } catch (e) {
+        checkedState = {};
+      }
+
+      const allItems = PRE_TRIP_CHECKLIST.flatMap(g => g.items);
+      const doneCount = allItems.filter(item => checkedState[item.id]).length;
+      if (progressEl) {
+        progressEl.textContent = `${doneCount} / ${allItems.length}`;
+      }
+
+      container.innerHTML = PRE_TRIP_CHECKLIST.map(group => `
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-slateink/80 px-1">
+            <i class="fa-solid ${group.icon} text-sage-500"></i>
+            <span>${group.group}</span>
+          </div>
+          <div class="space-y-2">
+            ${group.items.map(item => {
+              const checked = !!checkedState[item.id];
+              return `
+                <div class="flex items-start gap-3 p-3 rounded-2xl transition ${checked ? 'bg-sage-50/70' : 'bg-sand/60'}">
+                  <button type="button" onclick="toggleChecklistItem('${item.id}')"
+                    aria-label="勾選 ${item.title}"
+                    class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition
+                      ${checked ? 'bg-sage-500 text-white' : 'bg-white border border-gray-300 text-transparent hover:border-sage-500'}">
+                    <i class="fa-solid fa-check text-[10px]"></i>
+                  </button>
+                  <div class="flex-1 min-w-0">
+                    <p onclick="toggleChecklistItem('${item.id}')"
+                       class="text-sm font-semibold cursor-pointer leading-snug ${checked ? 'line-through text-muted' : 'text-slateink'}">
+                      ${item.title}
+                    </p>
+                    ${item.note ? `<p class="text-xs text-muted mt-1 leading-relaxed">${item.note}</p>` : ''}
+                    ${item.link ? `
+                      <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+                         class="inline-flex items-center gap-1 text-xs font-semibold text-sage-600 hover:text-sage-700 mt-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        ${item.linkLabel || '開啟連結'}
+                      </a>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleChecklistItem = function(itemId) {
+      let checkedState = {};
+      try {
+        checkedState = JSON.parse(localStorage.getItem('bangkok_pretrip_checks') || '{}');
+      } catch (e) {
+        checkedState = {};
+      }
+      checkedState[itemId] = !checkedState[itemId];
+      try {
+        localStorage.setItem('bangkok_pretrip_checks', JSON.stringify(checkedState));
+      } catch (e) {
+        console.warn('無法儲存勾選狀態', e);
+      }
+      renderQuickDayLinks();
+    };
+
+    function renderItinerary(dayId) {
+      const container = document.getElementById('itinerarySection');
+      const day = ITINERARY.find(d => d.dayId === dayId);
+      if (!day) return;
+
+      container.innerHTML = `
+        <div class="px-1">
+          <p class="text-xs font-semibold text-sage-600 tracking-wide">${day.dateTitle}</p>
+          <h2 class="text-xl font-bold text-slateink mt-0.5">${day.subtitle}</h2>
+        </div>
+        <div class="space-y-3">
+          ${day.items.map(item => {
+            const catClass = CATEGORY_STYLES[item.category] || CATEGORY_STYLES['其他'];
+            return `
+              <article class="soft-card rounded-3xl p-4 sm:p-5 flex gap-3.5 items-start">
+                <div class="w-14 shrink-0 pt-0.5">
+                  <span class="text-sm font-bold text-slateink tabular-nums">${item.time}</span>
+                </div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-bold text-slateink leading-snug">${item.location}</h3>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${catClass}">${item.category}</span>
+                  </div>
+                  ${item.note ? `<p class="text-sm text-muted leading-relaxed">${item.note}</p>` : ''}
+                  <div class="pt-1">
+                    <a href="${item.mapUrl}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage-600 bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-full transition">
+                      <i class="fa-solid fa-location-dot"></i>
+                      開啟 Google 地圖
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    window.switchTab = function(tabId) {
+      activeTab = tabId;
+      renderTabs();
+
+      const overviewSec = document.getElementById('overviewSection');
+      const itinSec = document.getElementById('itinerarySection');
+      const expSec = document.getElementById('expenseSection');
+
+      overviewSec.classList.add('hidden');
+      itinSec.classList.add('hidden');
+      expSec.classList.add('hidden');
+
+      if (tabId === 'overview') {
+        overviewSec.classList.remove('hidden');
+      } else if (tabId === 'expenses') {
+        expSec.classList.remove('hidden');
+        renderExpenses();
+      } else {
+        renderItinerary(tabId);
+        itinSec.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // =========================================================================
+    // 4. 幣別換算小工具 (THB ⇄ TWD)
+    // =========================================================================
+    const rateInput = document.getElementById('exchangeRateInput');
+    const thbInput = document.getElementById('calcThb');
+    const twdInput = document.getElementById('calcTwd');
+
+    function getRate() {
+      const val = parseFloat(rateInput.value);
+      return isNaN(val) || val <= 0 ? 0.95 : val;
+    }
+
+    thbInput.addEventListener('input', () => {
+      const val = parseFloat(thbInput.value);
+      if (isNaN(val)) { twdInput.value = ''; return; }
+      twdInput.value = Math.round(val * getRate());
+    });
+
+    twdInput.addEventListener('input', () => {
+      const val = parseFloat(twdInput.value);
+      if (isNaN(val)) { thbInput.value = ''; return; }
+      thbInput.value = Math.round(val / getRate());
+    });
+
+    rateInput.addEventListener('input', () => {
+      if (thbInput.value) {
+        twdInput.value = Math.round(parseFloat(thbInput.value) * getRate());
+      }
+      renderExpenses(); // 匯率變更時同步更新統計總額
+    });
+
+    // =========================================================================
+    // 5. 記帳畫面與統計渲染
+    // =========================================================================
+    function renderExpenses() {
+      const rate = getRate();
+      let totalTwd = 0;
+      const statsMap = {}; // payer -> { twd, thb, count }
+
+      allExpenses.forEach(exp => {
+        const amt = Number(exp.amount) || 0;
+        const twdVal = exp.currency === 'THB' ? amt * rate : amt;
+        const thbVal = exp.currency === 'TWD' ? amt / rate : amt;
+        totalTwd += twdVal;
+
+        const payer = exp.payer || '未命名';
+        if (!statsMap[payer]) statsMap[payer] = { twd: 0, thb: 0, count: 0 };
+        statsMap[payer].twd += twdVal;
+        statsMap[payer].thb += thbVal;
+        statsMap[payer].count += 1;
+      });
+
+      const totalThb = totalTwd / rate;
+      document.getElementById('totalTwdText').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+      document.getElementById('totalThbText').textContent = `฿ ${Math.round(totalThb).toLocaleString()}`;
+
+      // 渲染個人小計
+      const statsContainer = document.getElementById('personStatsContainer');
+      const payers = Object.keys(statsMap).sort((a, b) => statsMap[b].twd - statsMap[a].twd);
+
+      if (payers.length === 0) {
+        statsContainer.innerHTML = `<p class="text-xs text-muted text-center py-2">尚無記帳資料，點擊右上角「新增一筆」開始吧！</p>`;
+      } else {
+        statsContainer.innerHTML = payers.map(payer => {
+          const s = statsMap[payer];
+          const pct = totalTwd > 0 ? Math.round((s.twd / totalTwd) * 100) : 0;
+          const isSelected = personFilter === payer;
+          const bg = getAvatarColor(payer);
+          return `
+            <button onclick="setPersonFilter('${payer.replace(/'/g, "\\'")}')"
+              class="w-full text-left flex items-center gap-3 p-2.5 rounded-2xl transition
+                ${isSelected ? 'bg-sage-100 ring-1 ring-sage-500/30' : 'bg-sand/60 hover:bg-sand'}">
+              <div class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0" style="background:${bg}">
+                ${payer.charAt(0)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slateink truncate">${payer} <span class="text-xs font-normal text-muted">(${s.count}筆)</span></span>
+                  <span class="font-bold text-slateink tabular-nums">NT$ ${Math.round(s.twd).toLocaleString()}</span>
+                </div>
+                <div class="w-full bg-white/80 h-1.5 rounded-full overflow-hidden mt-1.5">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${bg}"></div>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-muted w-9 text-right">${pct}%</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 篩選按鈕狀態
+      document.getElementById('clearFilterBtn').classList.toggle('hidden', personFilter === 'ALL');
+      document.getElementById('filterBadge').textContent = personFilter === 'ALL' ? `全部紀錄 (${allExpenses.length})` : `篩選：${personFilter}`;
+
+      // 渲染明細列表
+      const listEl = document.getElementById('expenseList');
+      const filtered = personFilter === 'ALL' ? allExpenses : allExpenses.filter(e => e.payer === personFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="soft-card rounded-3xl p-8 text-center text-sm text-muted">目前沒有符合的支出紀錄</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(exp => {
+        const catClass = CATEGORY_STYLES[exp.category] || CATEGORY_STYLES['其他'];
+        const amtNum = Number(exp.amount) || 0;
+        const mainAmt = exp.currency === 'THB' ? `฿ ${amtNum.toLocaleString()}` : `NT$ ${amtNum.toLocaleString()}`;
+        const subAmt = exp.currency === 'THB'
+          ? `≈ NT$ ${Math.round(amtNum * rate).toLocaleString()}`
+          : `≈ ฿ ${Math.round(amtNum / rate).toLocaleString()}`;
+        const avatarBg = getAvatarColor(exp.payer || '');
+
+        return `
+          <div class="soft-card rounded-3xl p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-2xl text-white font-bold text-sm flex items-center justify-center shrink-0" style="background:${avatarBg}">
+              ${(exp.payer || '?').charAt(0)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h4 class="text-sm font-bold text-slateink truncate">${exp.title}</h4>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${catClass}">${exp.category}</span>
+              </div>
+              <p class="text-xs text-muted mt-0.5 truncate">
+                ${exp.payer} · ${exp.day || '未指定'}${exp.note ? ` · ${exp.note}` : ''}
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-sm font-bold text-slateink tabular-nums">${mainAmt}</p>
+              <p class="text-[11px] text-muted tabular-nums">${subAmt}</p>
+              <div class="flex items-center justify-end gap-2 mt-1">
+                <button onclick="openEditExpense('${exp.id}')" class="text-[11px] text-muted hover:text-sage-600">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+                <button onclick="promptDeleteExpense('${exp.id}', '${(exp.title || '').replace(/'/g, "\\'")}')" class="text-[11px] text-muted hover:text-rose-500">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setPersonFilter = function(payer) {
+      personFilter = personFilter === payer ? 'ALL' : payer;
+      renderExpenses();
+    };
+
+    // =========================================================================
+    // 6. Modal 控制邏輯
+    // =========================================================================
+    function updateHeaderProfileUI() {
+      document.getElementById('headerUserName').textContent = myDisplayName;
+      const avatar = document.getElementById('headerAvatar');
+      avatar.textContent = myDisplayName.charAt(0);
+      avatar.style.backgroundColor = getAvatarColor(myDisplayName);
+    }
+
+    window.openProfileModal = function() {
+      document.getElementById('profileNameInput').value = myDisplayName === '旅伴' ? '' : myDisplayName;
+      document.getElementById('fullUserIdDisplay').textContent = currentUser?.uid || '未登入';
+      const modal = document.getElementById('profileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeProfileModal = function() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.openExpenseModal = function() {
+      document.getElementById('expenseModalTitle').textContent = '新增消費紀錄';
+      document.getElementById('editExpenseId').value = '';
+      document.getElementById('expTitle').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expCurrency').value = 'THB';
+      document.getElementById('expCategory').value = '美食';
+      document.getElementById('expDay').value = 'Day 1';
+      document.getElementById('expPayer').value = myDisplayName;
+      document.getElementById('expNote').value = '';
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.openEditExpense = function(id) {
+      const exp = allExpenses.find(e => e.id === id);
+      if (!exp) return;
+      document.getElementById('expenseModalTitle').textContent = '編輯消費紀錄';
+      document.getElementById('editExpenseId').value = exp.id;
+      document.getElementById('expTitle').value = exp.title || '';
+      document.getElementById('expAmount').value = exp.amount || '';
+      document.getElementById('expCurrency').value = exp.currency || 'THB';
+      document.getElementById('expCategory').value = exp.category || '美食';
+      document.getElementById('expDay').value = exp.day || 'Day 1';
+      document.getElementById('expPayer').value = exp.payer || myDisplayName;
+      document.getElementById('expNote').value = exp.note || '';
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeExpenseModal = function() {
+      const modal = document.getElementById('expenseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.promptDeleteExpense = function(id, title) {
+      pendingDeleteId = id;
+      document.getElementById('deleteTargetName').textContent = title;
+      const modal = document.getElementById('confirmDeleteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDeleteModal = function() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('confirmDeleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // =========================================================================
+    // 7. Firebase 初始化與即時同步
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bangkok-trip-app';
+
+    function setSyncStatus(connected, text) {
+      const el = document.getElementById('syncStatus');
+      const dotClass = connected ? 'bg-emerald-500' : 'bg-amber-400';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span>${text}`;
+    }
+
+    async function initFirebase() {
+      try {
+        const firebaseConfig = {
+          apiKey: "AIzaSyClMz9upH8QJpKgH6u__2XRD5sMx-hvb40",
+          authDomain: "bangkok-trip-6830d.firebaseapp.com",
+          projectId: "bangkok-trip-6830d",
+          storageBucket: "bangkok-trip-6830d.firebasestorage.app",
+          messagingSenderId: "359583654211",
+          appId: "1:359583654211:web:2089835b9a0ac49e068ff6",
+          measurementId: "G-TSZWEVCE64"
+        };
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // Rule 3: Auth Before Queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        // 監聽個人暱稱
+        const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+        onSnapshot(profileRef, (snap) => {
+          if (snap.exists() && snap.data().name) {
+            myDisplayName = snap.data().name;
+            updateHeaderProfileUI();
+          }
+        }, (err) => console.error('Profile snapshot error:', err));
+
+        // 監聽共用記帳集合 (Rule 1 & Rule 2: 簡單查詢，於 JS 排序)
+        const expensesCol = collection(db, 'artifacts', appId, 'public', 'data', 'expenses');
+        onSnapshot(expensesCol, (snapshot) => {
+          allExpenses = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          setSyncStatus(true, '雲端即時同步中');
+          renderExpenses();
+        }, (err) => {
+          console.error('Expenses snapshot error:', err);
+          setSyncStatus(false, '同步暫時失敗');
+        });
+
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus(false, '本機預覽模式');
+      }
+    }
+
+    window.saveProfileName = async function() {
+      const name = document.getElementById('profileNameInput').value.trim();
+      if (!name) {
+        showToast('請輸入暱稱');
+        return;
+      }
+      myDisplayName = name;
+      updateHeaderProfileUI();
+      closeProfileModal();
+
+      if (db && currentUser) {
+        try {
+          const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+          await setDoc(profileRef, { name, updatedAt: Date.now() }, { merge: true });
+          showToast(`已切換身分為「${name}」`);
+        } catch (err) {
+          console.error(err);
+          showToast('儲存失敗，請稍後再試');
+        }
+      } else {
+        showToast(`已設定暱稱為「${name}」`);
+      }
+    };
+
+    window.handleExpenseSubmit = async function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editExpenseId').value;
+      const payload = {
+        title: document.getElementById('expTitle').value.trim(),
+        amount: parseFloat(document.getElementById('expAmount').value),
+        currency: document.getElementById('expCurrency').value,
+        category: document.getElementById('expCategory').value,
+        day: document.getElementById('expDay').value,
+        payer: document.getElementById('expPayer').value.trim() || myDisplayName,
+        note: document.getElementById('expNote').value.trim(),
+        updatedAt: Date.now(),
+        authorUid: currentUser?.uid || 'local'
+      };
+
+      closeExpenseModal();
+
+      if (db && currentUser) {
+        try {
+          if (editId) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'expenses', editId), payload);
+            showToast('已更新紀錄');
+          } else {
+            payload.createdAt = Date.now();
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'expenses'), payload);
+            showToast('已新增消費紀錄');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('儲存失敗，請確認連線狀態');
+        }
+      } else {
+        // 本機預覽 Fallback
+        if (editId) {
+          const idx = allExpenses.findIndex(x => x.id === editId);
+          if (idx > -1) allExpenses[idx] = { ...allExpenses[idx], ...payload };
+        } else {
+          allExpenses.unshift({ id: 'local-' + Date.now(), ...payload, createdAt: Date.now() });
+        }
+        renderExpenses();
+        showToast('已儲存（本機預覽）');
+      }
+    };
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const idToDelete = pendingDeleteId;
+      closeDeleteModal();
+
+      if (db && currentUser) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'expenses', idToDelete));
+          showToast('已刪除紀錄');
+        } catch (err) {
+          console.error(err);
+          showToast('刪除失敗');
+        }
+      } else {
+        allExpenses = allExpenses.filter(x => x.id !== idToDelete);
+        renderExpenses();
+        showToast('已刪除（本機預覽）');
+      }
+    });
+
+    // 啟動頁面
+    renderTabs();
+    renderQuickDayLinks();
+    updateHeaderProfileUI();
+    initFirebase();
+  </script>
+</body>
+</html>
